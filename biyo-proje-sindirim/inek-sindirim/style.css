@@ -1,0 +1,403 @@
+:root {
+    --ink: #f7f3e9;
+    --muted: #c9bdb2;
+    --cream: #f0d8bd;
+    --orange: #cf8060;
+    --line: rgba(255, 255, 255, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 78% 45%, rgba(170, 104, 78, 0.22), transparent 27rem),
+        linear-gradient(135deg, #17151a 0%, #211b20 52%, #131317 100%);
+}
+
+.page {
+    min-height: 100vh;
+    width: min(1180px, calc(100% - 64px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(430px, 0.9fr) minmax(460px, 1.1fr);
+    align-items: center;
+    gap: 30px;
+    padding: 38px 0;
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 26px;
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--cream);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: var(--orange);
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(52px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+}
+
+h1 em {
+    color: #dc9872;
+    font-weight: 500;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.facts article {
+    min-height: 188px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(8px);
+}
+
+.facts span {
+    color: #d99a76;
+    font-family: Georgia, serif;
+    font-size: 12px;
+}
+
+.facts h2 {
+    min-height: 44px;
+    margin: 14px 0 8px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.facts p,
+.comparison p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.58;
+}
+
+.comparison {
+    margin-top: 12px;
+    padding: 16px 18px;
+    border-left: 2px solid var(--orange);
+    background: linear-gradient(90deg, rgba(207, 128, 96, 0.11), transparent);
+}
+
+.comparison h2 {
+    margin: 0 0 8px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.comparison p + p {
+    margin-top: 7px;
+}
+
+.comparison strong {
+    color: var(--cream);
+}
+
+.anatomy {
+    height: min(720px, 86vh);
+    min-height: 560px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.anatomy::before {
+    content: "";
+    position: absolute;
+    width: 72%;
+    height: 72%;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 54px rgba(255, 255, 255, 0.016),
+        0 0 0 108px rgba(255, 255, 255, 0.009);
+}
+
+.cow-3d {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.cow-3d:active {
+    cursor: grabbing;
+}
+
+.anatomy.pan-mode .cow-3d {
+    touch-action: none;
+}
+
+.anatomy.is-3d .cow-3d {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.anatomy.is-3d .cow-system {
+    display: none;
+}
+
+.model-labels {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.anatomy.is-3d .model-labels {
+    display: block;
+}
+
+.model-controls {
+    display: none;
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 5;
+    display: flex;
+    gap: 7px;
+}
+
+.anatomy.is-3d .model-controls {
+    display: flex;
+}
+
+.model-controls button {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(240, 216, 189, 0.25);
+    border-radius: 9px;
+    color: #f8e7d2;
+    background: rgba(31, 24, 25, 0.78);
+    font: inherit;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.model-controls button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(240, 216, 189, 0.6);
+    background: rgba(111, 63, 54, 0.92);
+}
+
+.model-controls button:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+}
+
+.model-controls button[aria-pressed="true"] {
+    border-color: rgba(217, 154, 118, 0.72);
+    color: #ffd2ad;
+}
+
+.model-labels span {
+    position: absolute;
+    padding: 5px 9px;
+    border: 1px solid rgba(240, 216, 189, 0.24);
+    border-radius: 20px;
+    color: #f8e7d2;
+    background: rgba(31, 24, 25, 0.72);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(7px);
+    transform: translate(-50%, 12px);
+    white-space: nowrap;
+}
+
+.model-labels span::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border: 2px solid #f8e7d2;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translateX(-50%);
+}
+
+.cow-system {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+    filter: drop-shadow(24px 28px 30px rgba(0, 0, 0, 0.38));
+    animation: drift 10s ease-in-out infinite;
+}
+
+.stomach,
+.intestines {
+    transform-origin: center;
+    animation: organPulse 4.5s ease-in-out infinite;
+}
+
+.organ-label,
+.legend text {
+    fill: #f8e7d2;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: rgba(68, 38, 35, 0.55);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.small-label {
+    font-size: 11px;
+}
+
+.legend line {
+    stroke: rgba(240, 216, 189, 0.48);
+    stroke-width: 1;
+}
+
+.legend circle {
+    fill: #cf8060;
+}
+
+.legend text {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    stroke-width: 2px;
+}
+
+.flow-path {
+    animation: flow 2.8s linear infinite;
+}
+
+@keyframes drift {
+    0%, 100% { transform: rotateY(-8deg) rotateZ(-1deg); }
+    50% { transform: rotateY(10deg) rotateZ(1deg); }
+}
+
+@keyframes organPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+}
+
+@keyframes flow {
+    to { stroke-dashoffset: -22; }
+}
+
+@media (max-width: 980px) {
+    .page {
+        grid-template-columns: 1fr;
+        width: min(700px, calc(100% - 40px));
+    }
+
+    .anatomy {
+        height: 520px;
+        min-height: 520px;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .page {
+        width: calc(100% - 28px);
+        padding: 24px 0;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .facts article {
+        min-height: 130px;
+    }
+
+    .facts h2 {
+        min-height: auto;
+    }
+
+    .anatomy {
+        height: 420px;
+        min-height: 420px;
+    }
+
+    .model-controls {
+        right: 8px;
+        bottom: 8px;
+        gap: 5px;
+    }
+
+    .model-controls button {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cow-system,
+    .stomach,
+    .intestines,
+    .flow-path {
+        animation: none;
+    }
+}
