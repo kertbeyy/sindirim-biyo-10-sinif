@@ -20,21 +20,21 @@
                     </div>
                     <span class="card-title">İnek</span>
                 </a>
-                <a class="menu-card" id="kopek" href="#kopek">
+                <a class="menu-card" id="kopek" href="./kopek-sindirim/index.html">
                     <div class="card-top">
                         <span class="number">02</span>
                         <span class="arrow">→</span>
                     </div>
                     <span class="card-title">Köpek</span>
                 </a>
-                <a class="menu-card" id="insan" href="#insan">
+                <a class="menu-card" id="insan" href="./insan-sindirim/index.html">
                     <div class="card-top">
                         <span class="number">03</span>
                         <span class="arrow">→</span>
                     </div>
                     <span class="card-title">İnsan</span>
                 </a>
-                <a class="menu-card" id="kus" href="#kus">
+                <a class="menu-card" id="kus" href="./kus-sindirim/index.html">
                     <div class="card-top">
                         <span class="number">04</span>
                         <span class="arrow">→</span>
@@ -44,85 +44,10 @@
             </nav>
         </section>
 
-        <section class="model-stage" aria-label="Sindirim sistemi 3 boyutlu görseli">
-            <div class="model">
-                <svg viewBox="0 0 560 650" role="img" aria-label="Sindirim sistemi">
-                    <defs>
-                        <linearGradient id="esophagus" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#f8c09f"/>
-                            <stop offset="0.5" stop-color="#be6952"/>
-                            <stop offset="1" stop-color="#783f3a"/>
-                        </linearGradient>
-                        <linearGradient id="stomach" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#edb49d"/>
-                            <stop offset="0.55" stop-color="#b85f50"/>
-                            <stop offset="1" stop-color="#743842"/>
-                        </linearGradient>
-                        <linearGradient id="intestine" x1="0" y1="0" x2="1" y2="0.8">
-                            <stop offset="0" stop-color="#f0bd92"/>
-                            <stop offset="0.5" stop-color="#b86e50"/>
-                            <stop offset="1" stop-color="#73433c"/>
-                        </linearGradient>
-                        <radialGradient id="liver" cx="35%" cy="25%">
-                            <stop offset="0" stop-color="#be7b5c"/>
-                            <stop offset="0.7" stop-color="#6e3b39"/>
-                            <stop offset="1" stop-color="#3c292c"/>
-                        </radialGradient>
-                        <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-                            <feDropShadow dx="12" dy="16" stdDeviation="14" flood-color="#09080a" flood-opacity="0.55"/>
-                        </filter>
-                    </defs>
-
-                    <ellipse cx="280" cy="609" rx="178" ry="16" fill="#08070a" opacity="0.25"/>
-
-                    <g filter="url(#softShadow)">
-                        <!-- food pipe -->
-                        <path d="M270 52 C272 110 264 148 278 202"
-                              fill="none" stroke="#5a3432" stroke-width="42" stroke-linecap="round"/>
-                        <path d="M270 52 C272 110 264 148 278 202"
-                              fill="none" stroke="url(#esophagus)" stroke-width="30" stroke-linecap="round"/>
-                        <path d="M267 58 C270 102 263 140 274 184"
-                              fill="none" stroke="#ffd4bb" stroke-width="5" stroke-linecap="round" opacity="0.28"/>
-
-                        <!-- liver -->
-                        <path class="organ" d="M125 218 C158 176 294 164 373 215 C400 233 393 291 348 300
-                            C296 310 221 296 156 292 C113 288 99 263 125 218Z"
-                            fill="url(#liver)" stroke="#cb8668" stroke-opacity="0.32" stroke-width="3"/>
-
-                        <!-- stomach -->
-                        <path class="organ organ-delay" d="M286 229 C324 221 365 238 371 278
-                            C377 327 347 379 303 384 C260 389 218 354 217 310
-                            C216 275 244 238 286 229Z"
-                            fill="url(#stomach)" stroke="#df9a7e" stroke-opacity="0.38" stroke-width="4"/>
-                        <path d="M278 240 C303 241 334 250 350 268"
-                              fill="none" stroke="#ffd0bb" stroke-width="7" stroke-linecap="round" opacity="0.18"/>
-
-                        <!-- small intestine -->
-                        <g class="organ organ-delay" fill="none" stroke="url(#intestine)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M330 321 C405 313 436 355 406 393 C377 431 321 414 299 449
-                                C276 486 318 519 366 505 C424 488 436 430 414 386"/>
-                            <path d="M304 378 C246 347 174 367 180 417 C186 465 249 480 273 438
-                                C297 394 246 372 218 396 C188 422 215 462 260 488"/>
-                            <path d="M266 330 C221 325 180 342 167 378 C148 430 190 470 237 472"/>
-                        </g>
-                        <g fill="none" stroke="#ffd1aa" stroke-width="4" stroke-linecap="round" opacity="0.15">
-                            <path d="M330 321 C405 313 436 355 406 393 C377 431 321 414 299 449 C276 486 318 519 366 505"/>
-                            <path d="M304 378 C246 347 174 367 180 417 C186 465 249 480 273 438"/>
-                        </g>
-
-                        <!-- large intestine -->
-                        <path d="M176 337 C132 345 125 393 131 440 C137 501 183 553 279 553
-                            C375 553 421 510 427 446"
-                            fill="none" stroke="#6a3c3b" stroke-width="49" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M176 337 C132 345 125 393 131 440 C137 501 183 553 279 553
-                            C375 553 421 510 427 446"
-                            fill="none" stroke="url(#intestine)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M174 337 C139 348 136 392 142 438"
-                              fill="none" stroke="#ffd2b2" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
-                    </g>
-                </svg>
-            </div>
+        <section class="model-stage anatomy" data-controls="false" data-auto-rotate="true" aria-label="Sindirim sistemi 3 boyutlu görseli">
+            <canvas class="human-3d" aria-label="Kendiliğinden yavaşça dönen low-poly insan sindirim sistemi modeli."></canvas>
         </section>
     </main>
+    <script type="module" src="./insan-sindirim/model.js"></script>
 </body>
 </html>

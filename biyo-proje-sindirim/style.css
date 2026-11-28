@@ -185,39 +185,61 @@
                 0 0 0 108px rgba(255,255,255,0.012);
         }
 
-        .model {
-            width: min(560px, 100%);
-            height: 650px;
-            position: relative;
+        .human-3d {
+            position: absolute;
+            inset: 0;
             z-index: 2;
-            transform-style: preserve-3d;
-            animation: rotateModel 14s ease-in-out infinite;
-            filter: drop-shadow(25px 32px 32px rgba(0,0,0,0.38));
-        }
-
-        .model svg {
             width: 100%;
             height: 100%;
-            overflow: visible;
+            touch-action: pan-y;
+            cursor: grab;
         }
 
-        @keyframes rotateModel {
-            0%, 100% { transform: rotateY(-10deg) rotateZ(-1deg); }
-            50% { transform: rotateY(12deg) rotateZ(1deg); }
+        .human-3d:active {
+            cursor: grabbing;
         }
 
-        .organ {
-            transform-origin: center;
-            animation: organPulse 4s ease-in-out infinite;
+        .model-stage[data-controls="false"] .human-3d {
+            pointer-events: none;
+            cursor: default;
         }
 
-        .organ-delay {
-            animation-delay: -2s;
+        .anatomy.pan-mode .human-3d {
+            touch-action: none;
         }
 
-        @keyframes organPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.015); }
+        .model-labels {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .model-labels span {
+            position: absolute;
+            padding: 5px 9px;
+            border: 1px solid rgba(240, 216, 189, 0.24);
+            border-radius: 20px;
+            color: #f8e7d2;
+            background: rgba(31, 24, 25, 0.76);
+            font-size: 10px;
+            letter-spacing: 0.025em;
+            backdrop-filter: blur(7px);
+            transform: translate(-50%, 10px);
+            white-space: nowrap;
+        }
+
+        .model-labels span::before {
+            content: "";
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            border: 2px solid #f8e7d2;
+            border-radius: 50%;
+            background: var(--orange);
+            transform: translateX(-50%);
         }
 
         @media (max-width: 980px) {
@@ -233,9 +255,6 @@
                 grid-row: 1;
             }
 
-            .model {
-                height: 520px;
-            }
         }
 
         @media (max-width: 560px) {
@@ -261,14 +280,49 @@
                 min-height: 420px;
             }
 
-            .model {
-                height: 420px;
+            .model-labels span {
+                padding: 4px 7px;
+                font-size: 8px;
+                transform: none;
             }
+
+            .model-labels span[data-organ-label="esophagus"] {
+                top: 14% !important;
+                left: 8px !important;
+            }
+
+            .model-labels span[data-organ-label="liver"] {
+                top: 32% !important;
+                left: 8px !important;
+            }
+
+            .model-labels span[data-organ-label="gallbladder"] {
+                top: 49% !important;
+                left: 8px !important;
+            }
+
+            .model-labels span[data-organ-label="large-intestine"] {
+                top: 69% !important;
+                left: 8px !important;
+            }
+
+            .model-labels span[data-organ-label="stomach"] {
+                top: 34% !important;
+                right: 8px;
+                left: auto !important;
+            }
+
+            .model-labels span[data-organ-label="pancreas"] {
+                top: 51% !important;
+                right: 8px;
+                left: auto !important;
+            }
+
+            .model-labels span[data-organ-label="small-intestine"] {
+                top: 67% !important;
+                right: 8px;
+                left: auto !important;
+            }
+
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .model,
-            .organ {
-                animation: none;
-            }
-        }
