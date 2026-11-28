@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sindirim Sistemi</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="menu-panel" aria-labelledby="page-title">
+            <p class="eyebrow">Canlılar biyolojisi</p>
+            <h1 id="page-title">Sindirim<br><em>Sistemleri</em></h1>
+
+            <nav class="menu-grid" aria-label="Ana menü">
+                <a class="menu-card" id="inek" href="./inek-sindirim/">
+                    <div class="card-top">
+                        <span class="number">01</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <span class="card-title">İnek</span>
+                </a>
+                <a class="menu-card" id="kopek" href="./kopek-sindirim/index.html">
+                    <div class="card-top">
+                        <span class="number">02</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <span class="card-title">Köpek</span>
+                </a>
+                <a class="menu-card" id="insan" href="./insan-sindirim/index.html">
+                    <div class="card-top">
+                        <span class="number">03</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <span class="card-title">İnsan</span>
+                </a>
+                <a class="menu-card" id="kus" href="./kus-sindirim/index.html">
+                    <div class="card-top">
+                        <span class="number">04</span>
+                        <span class="arrow">→</span>
+                    </div>
+                    <span class="card-title">Kuş</span>
+                </a>
+            </nav>
+        </section>
+
+        <section class="model-stage anatomy" data-controls="false" data-auto-rotate="true" aria-label="Sindirim sistemi 3 boyutlu görseli">
+            <canvas class="human-3d" aria-label="Kendiliğinden yavaşça dönen low-poly insan sindirim sistemi modeli."></canvas>
+        </section>
+    </main>
+    <script type="module" src="./insan-sindirim/model.js"></script>
+</body>
+</html>
